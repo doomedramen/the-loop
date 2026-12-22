@@ -18,7 +18,7 @@ Code and Codex.
 The skills are installed with [skills.sh](https://skills.sh):
 
 ```sh
-npx skills add <owner>/<repo>
+npx skills add doomedramen/the-loop
 ```
 
 Add `-g` to install for every project, or `-a claude-code codex` to choose agents.
