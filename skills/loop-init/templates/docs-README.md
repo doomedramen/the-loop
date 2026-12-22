@@ -1,0 +1,33 @@
+# Docs
+
+These documents say what the project is and what it must do. They are living: they
+change whenever the project does (L2), and they are kept complete enough that an agent
+with nothing but these files can work a ticket without asking. Where code and docs
+disagree, the docs are right (L1).
+
+## Map
+
+| Doc | Holds |
+|---|---|
+| [`goals.md`](goals.md) | What the project is for, who uses it, the priority order, and what it will not do. |
+| [`architecture.md`](architecture.md) | The parts, how they fit, the stack, and the constraints. |
+| `features/<name>.md` | One file per feature: behaviour, inputs and outputs, states, errors, acceptance. |
+| [`decisions/`](decisions/README.md) | Decisions, who made them, and the decision procedure. |
+| `research/` | Findings from research turns. Background, not requirements. |
+
+## Areas
+
+The values a ticket's `area` field may take. Add an area here before using it.
+
+- <area>
+
+## Writing a doc
+
+- Write what is true or required now, in the present tense. History belongs in
+  decisions and tickets.
+- One fact lives in one place. Link to it from elsewhere; do not copy it.
+- A feature doc is complete when an implementer could build the feature from it and a
+  reviewer could check the result against it.
+- Mark anything not yet decided as `OPEN:` with a link to its `needs-input` ticket.
+  Mark anything inferred from existing code and not yet confirmed by the human as
+  `INFERRED:`.
