@@ -15,17 +15,19 @@ short: it gets you to the brief and tells you how to behave in this harness.
 
 ## Steps
 
-1. **Check the project is ready.**
-   - `.loop/` missing: tell the human to run `loop-init`. Stop.
-   - `STATUS.md` does not say the spec is signed off: tell the human to run
-     `loop-spec`. Stop.
-2. **Read your brief**: `.loop/LOOP.md`, then `.loop/roles/orchestrator.md`. Follow the
-   brief from its "Start" section. It is the source of truth for everything the loop
-   does; this skill adds nothing to it.
-3. **If the human's message is about a milestone** (a sign-off, or feedback on a review
+1. **Check the loop is set up.** If `.loop/` is missing, tell the human to run
+   `loop-init`, and stop.
+2. **Read the rules**: `.loop/LOOP.md`, then `.loop/local.md` if it exists. The second
+   says where this project keeps things; use its names from here on.
+3. **Check the spec is signed off.** If `STATUS.md` does not say so, tell the human to
+   run `loop-spec`, and stop.
+4. **Read your brief**: `.loop/roles/orchestrator.md`. Follow it from its "Start"
+   section. It is the source of truth for everything the loop does; this skill adds
+   nothing to it.
+5. **If the human's message is about a milestone** (a sign-off, or feedback on a review
    pack), handle it as "End of a milestone", step 3, in the brief before you take the
    next turn.
-4. **Run turns** until the brief's "When to stop" or its milestone pause applies.
+6. **Run turns** until the brief's "When to stop" or its milestone pause applies.
 
 ## Dispatching in this harness
 

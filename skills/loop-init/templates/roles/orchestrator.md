@@ -27,7 +27,8 @@ the bookkeeping until it reports.
 
 ## Start
 
-1. Read `.loop/LOOP.md`, `.loop/config.toml` and `ROADMAP.md`.
+1. Read `.loop/LOOP.md`, `.loop/local.md` if it exists, `.loop/config.toml` and
+   `ROADMAP.md`.
 2. If the config has no roles section for your harness, follow `.loop/roles/README.md`.
 3. **Sync with the human.** If the main checkout has uncommitted changes under
    `tickets/`, `docs/`, `.agent-notes/` or `ROADMAP.md`, commit them as "Human edits". Reopen every

@@ -27,7 +27,7 @@ Add `-g` to install for every project, or `-a claude-code codex` to choose agent
 
 | Step | Skill | What happens |
 |---|---|---|
-| 1 | `loop-init` | Asks a few setup questions and creates the loop's files in your project. Works on a new project or an existing codebase. |
+| 1 | `loop-init` | Asks a few setup questions and creates the loop's files in your project. Works on a new project or an existing codebase. If the project already has its own tickets, docs or rules, it surveys them and asks you how the loop should fit around them before it changes anything. |
 | 2 | `loop-spec` | Interviews you until the docs have no gaps an agent would trip on, writes the roadmap of milestones, and files the first tickets. |
 | 3 | `loop-run` | Runs the loop until a milestone is ready for your review or nothing workable is left. |
 
@@ -84,7 +84,7 @@ so a session can end at any point and the next one picks up where it stopped.
 
 ```text
 skills/
-  loop-init/     SKILL.md, harnesses.md, templates/ (the files copied into a project)
+  loop-init/     SKILL.md, adoption.md, harnesses.md, templates/ (the files copied into a project)
   loop-spec/     SKILL.md
   loop-run/      SKILL.md
 ```

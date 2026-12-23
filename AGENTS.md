@@ -9,6 +9,8 @@ for every project that uses the loop.
 
 - `skills/<name>/SKILL.md`: one skill per folder. This is the layout skills.sh
   discovers; keep it flat.
+- `skills/loop-init/adoption.md`: how `loop-init` fits the loop around a project that
+  already has its own tickets, docs and rules.
 - `skills/loop-init/templates/`: the files `loop-init` copies into a project. These are
   the single source of the method (the rules, the ticket format, the role briefs).
 - `README.md`: for people deciding whether to use the loop.
@@ -36,6 +38,12 @@ for every project that uses the loop.
 - **One truth for ticket state.** Rule L14 says a ticket's folder and frontmatter
   change on `main` only. Every brief in `templates/roles/` must agree with it: before
   you let a role move a ticket, check who else can move the same ticket at that moment.
+- **Briefs use the loop's names; projects keep their places.** Rule L15 lets an
+  adopted project keep its own ticket states, fields and file locations, recorded in
+  `.loop/local.md`. So a brief may name `tickets/needs-input/` or `docs/goals.md`
+  directly, but must never depend on something `local.md` cannot remap. A new state,
+  field or file the briefs rely on gets a row in `templates/local.md` in the same
+  commit.
 - **State the wanted behaviour.** Write what the agent should do. Use a prohibition
   only for a hard limit, and pair it with what to do instead.
 - **A template change needs a refresh path.** Projects already set up get the change

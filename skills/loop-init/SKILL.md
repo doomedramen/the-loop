@@ -24,9 +24,12 @@ Running the work is `loop-run`.
 - Is this a git repository? If not, it will become one in step 5.
 - Is there code already? Then `kind` is `existing`; otherwise `new`.
 - Is `.loop/` already there? Then this is a **refresh**: go to "Refresh" below.
-- Are there files init would overwrite (`AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`,
-  `STATUS.md`, `docs/`, `tickets/`)? Note them for step 4. Init never overwrites or
-  deletes existing content.
+- Does the project have its own ways already: a ticket system, docs, a roadmap or
+  status document, or rules for working in it (`AGENTS.md`, `CLAUDE.md`,
+  `CONTRIBUTING.md`)? Then this is an **adoption**: follow
+  [`adoption.md`](adoption.md) now, before step 2. It surveys what is there, puts each
+  choice to the human, and changes nothing until they have answered.
+- Init never overwrites or deletes existing content on its own judgement.
 
 ### 2. Ask the setup questions
 
@@ -88,8 +91,9 @@ Write the roles under `[harness.<your harness>.roles]` in the config.
   `templates/AGENTS-section.md` to it, or create it with that section.
 - `CLAUDE.md` holds the single line `@AGENTS.md`. If a `CLAUDE.md` with other content
   exists, ask the human before moving that content into `AGENTS.md`.
-- Where an existing file collides with a template (step 1), keep the existing file,
-  and tell the human what `loop-spec` will need to reconcile.
+- Where an existing file collides with a template, do what the human chose during
+  adoption. Without a choice, keep the existing file, put the loop's version in
+  `.loop/`, and record the location in `.loop/local.md`.
 - If the harness supports agent definitions with their own model, create one per role
   so the orchestrator can dispatch by name. See [`harnesses.md`](harnesses.md).
 
@@ -106,8 +110,8 @@ to fill the docs and the roadmap. Do not start it unasked.
 
 Every file and folder named in step 3 exists in the project, `git status` shows
 `.loop/worktrees/` and `.loop/state.toml` as ignored, the config has no empty value for
-a question the human answered, `AGENTS.md` points to `.loop/LOOP.md`, and the commit
-exists.
+a question the human answered, `AGENTS.md` points to `.loop/LOOP.md`, the commit
+exists, and, for an adoption, the "Done when" of `adoption.md` holds.
 
 ## Refresh
 
@@ -116,6 +120,9 @@ rules and briefs. Replace `.loop/LOOP.md`, `.loop/roles/*.md`, `tickets/README.m
 `tickets/TEMPLATE.md` and `docs/decisions/README.md` from the templates. Show the diff
 first if any of them was edited in the project. A brief that is new in the templates is
 added by the same copy.
+
+`.loop/local.md` is the project's own and is never touched by a refresh. Where it maps
+one of the files above to another location, refresh the file at that location.
 
 Files that hold the project's own content are never replaced. Bring them up to date by
 adding only what is missing:

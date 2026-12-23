@@ -3,6 +3,9 @@
 How work runs in this project. Every agent reads this file before it does anything.
 Rules have IDs so that a review can cite them ("violates L2").
 
+If `.loop/local.md` exists, read it next. It says where this project keeps things and
+where its rules differ from the ones below, and it wins (L15).
+
 ## Where things are
 
 | Path | Holds |
@@ -16,6 +19,7 @@ Rules have IDs so that a review can cite them ("violates L2").
 | `milestones/` | One review pack per finished milestone. |
 | `.loop/config.toml` | Commands, settings, and the model for each role. |
 | `.loop/roles/` | The brief for each role. |
+| `.loop/local.md` | Where this project differs from the loop's defaults. Present only if it does. |
 | `.loop/worktrees/` | One git worktree per branch in flight. Not committed. |
 | `.loop/state.toml` | The orchestrator's turn counter. Not committed. |
 | `.agent-notes/inbox.md` | Thoughts the human dropped in while the loop ran. |
@@ -70,3 +74,9 @@ Rules have IDs so that a review can cite them ("violates L2").
   may add new ticket files. Two exceptions: the merger closes a ticket as part of
   landing its branch, and a researcher may close or merge tickets in `open/` and
   `draft/`.
+- **L15. The project's ways come first.** A project that had its own ticket system,
+  docs or rules before the loop keeps them, and `.loop/local.md` records how. Where
+  `local.md` disagrees with this file or with a brief, `local.md` wins. The briefs use
+  the loop's names for files, ticket states and ticket fields; wherever one is named,
+  use what `local.md` says it is called here. The human may add a local rule to that
+  file at any time.
