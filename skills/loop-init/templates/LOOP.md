@@ -12,7 +12,7 @@ from the rules below, and it wins (L15).
 |---|---|
 | `docs/` | What the project is and must do. Start at `docs/README.md`. |
 | `docs/decisions/` | Decisions, who made each one, and the procedure for making one. |
-| `docs/research/` | Findings from research turns. |
+| `docs/research/` | The research agenda (`README.md`) and the findings from research turns. |
 | `ROADMAP.md` | The milestones, in the order they are built. |
 | `STATUS.md` | What is built, what is in flight, what waits on the human. |
 | `tickets/` | Every piece of work. Format and states: `tickets/README.md`. |

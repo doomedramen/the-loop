@@ -19,6 +19,7 @@ each name is here. Delete the sections that do not apply.
 | `docs/architecture.md` | |
 | `docs/features/` | |
 | `docs/decisions/` | |
+| `docs/research/` | |
 | `ROADMAP.md` | |
 | `STATUS.md`, "What is built" | |
 

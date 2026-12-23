@@ -61,8 +61,10 @@ so a session can end at any point and the next one picks up where it stopped.
 - **Questions never stop the loop.** An agent first tries to decide from the docs and
   records the decision as its own, for you to check later. If only you can answer, the
   ticket goes to `needs-input/` and other work continues.
-- **One turn in four is research**: looking at references and similar projects,
-  sorting the notes you dropped in, and tidying the ticket list.
+- **One turn in four is research**, on an agenda you own. Tracks point it outwards
+  (study similar projects for ideas) and inwards (run your project, look hard at it,
+  and file what is wrong). Defects become tickets; ideas are proposed to you. It also
+  sorts the notes you dropped in and tidies the ticket list.
 - **Each ticket gets its own git worktree**, so agents can work in parallel. Heavy
   commands, such as running the project, go through a job queue
   (agentq or

@@ -73,6 +73,7 @@ Copy each template into the project, then fill in the answers.
 | `templates/ticket-TEMPLATE.md` | `tickets/TEMPLATE.md` |
 | `templates/docs-README.md` | `docs/README.md` |
 | `templates/decisions-README.md` | `docs/decisions/README.md` |
+| `templates/research-README.md` | `docs/research/README.md` |
 | `templates/ROADMAP.md` | `ROADMAP.md` |
 | `templates/STATUS.md` | `STATUS.md` |
 
@@ -133,6 +134,9 @@ adding only what is missing:
   Leave the rest of the file alone.
 - `.loop/config.toml`: keys that are new in the template, with their defaults.
 - `docs/README.md`: rows of the template's "Map" table that the project's table lacks.
+- `docs/research/README.md`: if it is missing, create it from the template and tell the
+  human it holds the research agenda, with two starting tracks for them to edit. If
+  it exists, leave it alone: the agenda is the human's.
 - `ROADMAP.md`: a `Planned` line on each milestone that has none. Set it to `not yet`
   if the milestone has no tickets, otherwise to the date of its oldest ticket.
 - `STATUS.md`: if "Waiting on you" holds a list, replace that section with the

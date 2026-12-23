@@ -195,6 +195,12 @@ Run "Every turn of the interview" until these topics are covered, in this order:
 5. **Quality bar**: what must be tested, what "good enough" means for looks and
    performance, anything that must never happen.
 6. **Areas**: the list of areas for ticket `area` fields, in `docs/README.md`.
+7. **Research agenda** (`docs/research/README.md`): what the loop's research turns
+   should look at. Explain that about one turn in four goes on research, then settle
+   the tracks. For the outside track: which similar projects to study, by name, and
+   what to look for in them. For the inside track: which parts of this project to keep
+   a critical eye on. Ask whether there is any other standing line of research, and
+   add a track for each.
 
 Record each choice the human makes between real alternatives as a decision record in
 `docs/decisions/`, marked `made-by: human`, with the options not taken.
