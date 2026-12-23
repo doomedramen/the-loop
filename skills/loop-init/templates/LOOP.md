@@ -16,6 +16,8 @@ Rules have IDs so that a review can cite them ("violates L2").
 | `milestones/` | One review pack per finished milestone. |
 | `.loop/config.toml` | Commands, settings, and the model for each role. |
 | `.loop/roles/` | The brief for each role. |
+| `.loop/worktrees/` | One git worktree per branch in flight. Not committed. |
+| `.loop/state.toml` | The orchestrator's turn counter. Not committed. |
 | `.agent-notes/inbox.md` | Thoughts the human dropped in while the loop ran. |
 
 ## Rules
@@ -40,14 +42,16 @@ Rules have IDs so that a review can cite them ("violates L2").
   another ticket.
 - **L7. A fresh agent for every job.** Each ticket, each review, each merge and each
   research turn gets a new agent with no earlier context. Nobody reviews their own work.
-- **L8. One ticket, one worktree, one branch.** Work happens in a git worktree on a
-  branch named after the ticket. Nothing is edited in the main checkout except by the
-  merger.
+- **L8. One ticket, one worktree, one branch.** Work happens in a git worktree under
+  `.loop/worktrees/`, on a branch named after the ticket. The main checkout is written
+  only by the merger, which lands branches, and the orchestrator, which keeps ticket
+  state (L14), and never by both at once.
 - **L9. Heavy commands go through the queue.** The commands listed under `[heavy]` in
   `.loop/config.toml` (running the project, long test suites) are run only through the
-  queue named there: put its `prefix` in front of the command. Several agents share this machine. Two copies of a heavy job make
-  both slow, and that slowness is not a bug in the project. Time spent waiting in the
-  queue is not run time.
+  queue named there, by every role: put its `prefix` in front of the command. Several
+  agents share this machine. Two copies of a heavy job make both slow, and that
+  slowness is not a bug in the project. Time spent waiting in the queue is not run
+  time.
 - **L10. Evidence, not conclusions.** A report or a ticket log names the exact command
   that was run and its result. "Tests pass" with no command is not evidence.
 - **L11. The checks gate done.** The commands under `[commands]` in `.loop/config.toml`
@@ -60,3 +64,9 @@ Rules have IDs so that a review can cite them ("violates L2").
 - **L13. A milestone is the human's review gate.** When a milestone's tickets are done,
   the loop builds a review pack and waits for the human to sign off. Later milestones
   must not be built on work the human has not looked at.
+- **L14. A ticket's state lives on `main`.** Its folder and its frontmatter are changed
+  on `main` only, by the orchestrator, so that every agent sees one truth about who
+  holds what. On a branch, an agent ticks criteria and appends to the ticket's log, and
+  may add new ticket files. Two exceptions: the merger closes a ticket as part of
+  landing its branch, and a researcher may close or merge tickets in `open/` and
+  `draft/`.

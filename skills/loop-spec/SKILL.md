@@ -240,6 +240,9 @@ that they are written against what was actually built.
   everything else stands on.
 - Set `raised-by: agent`.
 
+Then set the first milestone's `Planned` to today's date in `ROADMAP.md`. Leave it as
+`not yet` on the others: that tells the loop their tickets are still to be written.
+
 ### 6. Sign-off
 
 **Check the record first.** Read `docs/knowledge.md`, `docs/goals.md` and `ROADMAP.md`
@@ -278,11 +281,15 @@ explanation, and nothing under "In scope" that the human did not choose;
 `docs/open-questions.md` is empty; the priority order is written; every milestone has
 Goal, Done when and Shown by; a fresh agent's audit of the first milestone reports no
 gap that needs the human, or every such gap has a ticket in `needs-input/`; the first
-milestone has tickets in `open/`; and the human has signed off.
+milestone has tickets in `open/` and its `Planned` is set; and the human has signed
+off.
 
 ## Later use
 
 - **A new or changed milestone**: run steps 3 to 6 for it. Changing a milestone that
   is signed off is a decision record, made by the human.
-- **A milestone becoming current**: run steps 4 and 5 for it.
+- **A milestone becoming current**: nothing to do here. The loop audits it and writes
+  its tickets itself, from `.loop/roles/milestone-start.md`, and parks what it cannot
+  decide. Run steps 4 and 5 for it by hand only if the human wants to answer the gaps
+  in conversation first.
 - **"Find the gaps"**: run step 4 on the milestone the human names.

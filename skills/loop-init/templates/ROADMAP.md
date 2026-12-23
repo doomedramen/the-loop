@@ -8,6 +8,10 @@ A milestone is also the human's review gate (L13). When its tickets are done, th
 builds a review pack in `milestones/` and waits for a sign-off before it starts the
 next one.
 
+`Planned` is the date the milestone's tickets were written. They are written when the
+milestone becomes current, not before. `Signed off` is the date the human approved the
+milestone, or `unattended <date>` when the loop runs without the pause.
+
 ## Milestones
 
 <!-- One section per milestone, in build order. -->
@@ -18,4 +22,5 @@ next one.
 - **Done when**: the conditions that make it finished. Each one can be checked.
 - **Shown by**: what the human will be shown at the review: the project running, a
   video of a behaviour, screenshots of named screens, a sound, sample output.
+- **Planned**: not yet
 - **Signed off**: not yet

@@ -11,10 +11,13 @@ files point here.
 
 ## Waiting on you
 
-Tickets in `tickets/needs-input/`, oldest first. Answer under `## Answer` in the
-ticket, then move it to `tickets/open/`.
+This file keeps no list, so that it cannot go stale. Look in:
 
-- none
+- `tickets/needs-input/`: questions only you can answer. Write your answer under
+  `## Answer` in the ticket. The loop picks it up.
+- `tickets/review/`, tickets with `owner: human`: merged work waiting for your review.
+- `tickets/draft/`: ideas for work, waiting for you to promote them to `open/`.
+- `docs/decisions/`, records with status `to review`: decisions agents made.
 
 ## What is built
 

@@ -1,8 +1,8 @@
 ## The loop
 
 This project is built with the loop: work is done by agents, ticket by ticket, against
-living docs. Read [`.loop/LOOP.md`](.loop/LOOP.md) before any work; its rules (L1 to
-L13) apply to every change, whoever makes it.
+living docs. Read [`.loop/LOOP.md`](.loop/LOOP.md) before any work; its numbered rules
+apply to every change, whoever makes it.
 
 - What to build and why: [`docs/README.md`](docs/README.md). Docs win over code.
 - What comes next: [`ROADMAP.md`](ROADMAP.md). Where things stand: [`STATUS.md`](STATUS.md).

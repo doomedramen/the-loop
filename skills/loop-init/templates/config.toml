@@ -19,7 +19,7 @@ prefix = ""             # put in front of a heavy command, for example "agentq r
 [loop]
 max_parallel = 1        # implementers working at the same time
 research_every = 4      # every fourth turn is a research turn
-max_rejections = 3      # failed reviews before a ticket is parked in needs-input
+max_rejections = 3      # times a review or merge sends a ticket back before it is parked
 push = true             # the merger pushes main after each merge
 human_review = false    # true: merged tickets wait in review/ for the human
 pause_at_milestone = true

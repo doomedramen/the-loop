@@ -8,15 +8,20 @@ history is the tracker.
 
 | Folder | Meaning |
 |---|---|
-| `draft/` | An idea that is not approved for work yet. Only the human promotes a draft to `open/`. |
+| `draft/` | Work that is described but not approved to start. Only the human promotes a draft to `open/`. Ideas about what the project could be are not tickets: they live under "Ideas" in `docs/knowledge.md`. |
 | `open/` | Ready to work. Tickets raised by agents during the loop go straight here. |
 | `in-progress/` | Claimed. Has an `owner` and a `branch`. |
-| `review/` | Work finished, waiting for review. |
+| `review/` | Work finished, waiting for review. With `owner: human` it is merged and waits for the human's own review. |
 | `needs-input/` | Waiting for an answer only the human can give. The question is in the ticket. |
 | `done/<YYYY-MM>/` | Finished. Kept as a record of what was done and why. Never deleted. |
 
-A state change is a `git mv` between folders. The `status:` field always equals the
-folder name.
+A state change is a `git mv` between folders, committed on `main`. The `status:` field
+always equals the folder name. During the loop the orchestrator makes these moves
+(rule L14 in `.loop/LOOP.md`); a branch never moves a ticket.
+
+The human may move a ticket at any time: promote a draft, answer a question, close
+something as not wanted. Commit the move, or leave it uncommitted in the main checkout
+and the loop commits it on its next turn.
 
 ## Identity
 
@@ -39,7 +44,9 @@ Copy [`TEMPLATE.md`](TEMPLATE.md).
 - `raised-by`: `human` or `agent`.
 - `owner`: `unassigned`, or who holds it while it is in progress.
 - `branch`: the git branch of the work, set when the ticket is claimed.
-- `rejections`: how many times a review has rejected it. Starts at `0`.
+- `rejections`: how many times a review or a merge has sent it back. Starts at `0`. At
+  `max_rejections` in `.loop/config.toml` the ticket is parked for the human, and it
+  returns to `0` when the human answers.
 - `blocked-by`: optional. Filenames of tickets that must be done first, comma-separated.
 
 ## Body
@@ -50,15 +57,18 @@ Copy [`TEMPLATE.md`](TEMPLATE.md).
 - **Notes**: pointers to docs, decisions, research, related tickets.
 - **Question**: only in `needs-input/`. The question, the options considered, and the
   option the agent would choose.
-- **Answer**: written by the human, who then moves the ticket back to `open/`.
+- **Answer**: written by the human, under `## Answer`. The loop moves an answered
+  ticket back to `open/` by itself.
 - **Log**: dated entries. The closing entry names what changed and the evidence
   (command and result, commit hash).
 
 ## Order of work
 
-1. The earliest milestone in `ROADMAP.md` that is not signed off.
-2. Within it, `P1` before `P2` before `P3`.
-3. Within a priority, the oldest ticket first.
+1. Tickets of milestones that are already signed off: leftovers, and fixes the human
+   asked for at the review. These come first so that they are never stranded.
+2. Then the earliest milestone in `ROADMAP.md` that is not signed off.
+3. Within a milestone, `P1` before `P2` before `P3`.
+4. Within a priority, the oldest ticket first.
 
 A ticket whose `blocked-by` names a ticket that is not in `done/` is skipped.
 

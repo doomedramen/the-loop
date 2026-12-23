@@ -71,9 +71,14 @@ Copy each template into the project, then fill in the answers.
 | `templates/ROADMAP.md` | `ROADMAP.md` |
 | `templates/STATUS.md` | `STATUS.md` |
 
-Also create the six ticket folders (`draft`, `open`, `in-progress`, `review`,
-`needs-input`, `done`), `docs/features/`, `docs/research/` and `milestones/`, each with
-a `.gitkeep` so git keeps the empty folder.
+Also create:
+
+- the six ticket folders (`draft`, `open`, `in-progress`, `review`, `needs-input`,
+  `done`), `docs/features/`, `docs/research/`, `docs/assets/` and `milestones/`, each
+  with a `.gitkeep` so git keeps the empty folder;
+- `.loop/state.toml` holding the single line `turn = 0`;
+- two lines in `.gitignore`: `.loop/worktrees/` and `.loop/state.toml`. Worktrees and
+  the turn counter are local to this machine.
 
 Write the roles under `[harness.<your harness>.roles]` in the config.
 
@@ -99,8 +104,9 @@ to fill the docs and the roadmap. Do not start it unasked.
 
 ## Done when
 
-Every file in the step 3 table exists in the project, the config has no empty required
-value the human was asked for, `AGENTS.md` points to `.loop/LOOP.md`, and the commit
+Every file and folder named in step 3 exists in the project, `git status` shows
+`.loop/worktrees/` and `.loop/state.toml` as ignored, the config has no empty value for
+a question the human answered, `AGENTS.md` points to `.loop/LOOP.md`, and the commit
 exists.
 
 ## Refresh
@@ -108,6 +114,22 @@ exists.
 When `.loop/` already exists, the human has updated this skill and wants the newer
 rules and briefs. Replace `.loop/LOOP.md`, `.loop/roles/*.md`, `tickets/README.md`,
 `tickets/TEMPLATE.md` and `docs/decisions/README.md` from the templates. Show the diff
-first if any of them was edited in the project. Leave `.loop/config.toml`, `docs/`,
-`ROADMAP.md`, `STATUS.md` and every ticket untouched; add to the config only keys that
-are new in the template, with their defaults. Commit as "Refresh the loop".
+first if any of them was edited in the project. A brief that is new in the templates is
+added by the same copy.
+
+Files that hold the project's own content are never replaced. Bring them up to date by
+adding only what is missing:
+
+- `AGENTS.md`: replace the `## The loop` section with `templates/AGENTS-section.md`.
+  Leave the rest of the file alone.
+- `.loop/config.toml`: keys that are new in the template, with their defaults.
+- `docs/README.md`: rows of the template's "Map" table that the project's table lacks.
+- `ROADMAP.md`: a `Planned` line on each milestone that has none. Set it to `not yet`
+  if the milestone has no tickets, otherwise to the date of its oldest ticket.
+- `STATUS.md`: if "Waiting on you" holds a list, replace that section with the
+  template's, which points at the folders.
+- Folders and `.gitignore` lines from step 3 that do not exist yet, and
+  `.loop/state.toml` if it is missing.
+
+Leave everything else in `docs/`, `ROADMAP.md`, `STATUS.md` and every ticket untouched.
+Commit as "Refresh the loop".
