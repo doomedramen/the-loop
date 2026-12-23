@@ -9,7 +9,9 @@ disagree, the docs are right (L1).
 
 | Doc | Holds |
 |---|---|
-| [`goals.md`](goals.md) | What the project is for, who uses it, the priority order, and what it will not do. |
+| [`goals.md`](goals.md) | What the project is for, who uses it, and the priority order. |
+| [`knowledge.md`](knowledge.md) | What is in scope and out of scope, and every feature, piece of functionality and idea, each with a short explanation. |
+| [`open-questions.md`](open-questions.md) | Questions still to put to the human while the project is being specified. Empty once the spec is signed off. |
 | [`architecture.md`](architecture.md) | The parts, how they fit, the stack, and the constraints. |
 | `features/<name>.md` | One file per feature: behaviour, inputs and outputs, states, errors, acceptance. |
 | [`decisions/`](decisions/README.md) | Decisions, who made them, and the decision procedure. |

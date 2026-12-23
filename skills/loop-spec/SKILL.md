@@ -20,6 +20,53 @@ The project must already have the loop's files (`.loop/`, `docs/README.md`,
 Read `.loop/LOOP.md` and `docs/README.md` before you start. Write into `docs/` as you
 go, after each answer, not at the end: the docs are the record of the interview.
 
+## The working record
+
+Keep two files current through the whole interview. Create them if they are missing,
+and add them to the map in `docs/README.md`. Update them after every answer, before
+you ask the next question, so that nothing the human said lives only in the
+conversation.
+
+### `docs/knowledge.md`
+
+Everything known about what the project is, in the human's terms. Use these headings.
+Under each, one sub-heading per item, with a short explanation beneath it: what it is,
+why it is wanted, and anything the human said about how it should behave.
+
+- **In scope**: what the project will do.
+- **Out of scope**: what it will deliberately not do, with the reason. An agent that
+  later thinks of one of these must find it here.
+- **Features**: each thing a user can do. Link to its `docs/features/<name>.md` once
+  that exists; the detail lives there, the explanation here stays short.
+- **Functionality**: behaviour that is not a feature of its own: rules that cut across
+  features, limits, things that happen in the background.
+- **Ideas**: things mentioned but not committed to. Neither in nor out of scope yet.
+  An idea is never built until the human moves it to "In scope".
+
+Capture first, sort second: when the human says something that fits nowhere yet, put
+it under "Ideas" at once and place it properly later. When an item moves (an idea
+becomes in scope, a feature is cut), move its entry; do not leave it in both places.
+
+### `docs/open-questions.md`
+
+The list of questions still to put to the human. Add a question the moment you notice
+it, even in the middle of another topic, then carry on with the current one. For each:
+
+- the question, in plain words;
+- why it matters: what cannot be written or built until it is answered;
+- the options you see, and the one you would recommend.
+
+Ask from this list, most blocking first. When a question is answered, write the answer
+into the doc it belongs to, then delete the question from the list. The list holds
+only what is still open.
+
+## Asking
+
+Ask one question at a time. If your harness has a tool for putting a question to the
+human with options to choose from, use it: offer the options from the list, the
+recommended one first, and always leave room for an answer in the human's own words.
+Otherwise ask in plain text in the same shape.
+
 ## Steps
 
 ### 1. Start from what exists
@@ -34,12 +81,14 @@ go, after each answer, not at the end: the docs are the record of the interview.
 
 ### 2. Interview
 
-Ask one question at a time, in plain words. With each question give the answer you
-would recommend and why, so the human can say "yes" to most of them. Follow each answer
-to its consequences before changing subject. Cover, in this order:
+Ask as "Asking" above describes. With each question give the answer you would
+recommend and why, so the human can say "yes" to most of them. Follow each answer to
+its consequences before changing subject; put side questions that come up on the open
+questions list and return to them. Cover, in this order:
 
-1. **Goals** (`docs/goals.md`): what the project is, who uses it, what success looks
-   like, and what it will deliberately not do.
+1. **Goals** (`docs/goals.md`): what the project is, who uses it, and what success
+   looks like. **Scope** (`docs/knowledge.md`): what is in, and what is deliberately
+   out.
 2. **Priority order** (`docs/goals.md`): when two good things conflict, which wins?
    Get an ordered list, for example correctness, then simplicity, then speed. The
    decision procedure depends on this list, so do not leave without it.
@@ -56,8 +105,9 @@ Record each choice the human makes between real alternatives as a decision recor
 `docs/decisions/`, marked `made-by: human`.
 
 When the human does not know or does not want to decide now: write the item in the doc
-as `OPEN:` and file a ticket in `tickets/needs-input/` with the question and your
-recommended answer. Then move on.
+as `OPEN:`, leave the question on the open questions list, and move on. The interview
+part is finished when every topic above is covered and each question left on the list
+is one the human has chosen to defer.
 
 ### 3. Roadmap
 
@@ -106,15 +156,22 @@ that they are written against what was actually built.
 
 ### 6. Sign-off
 
-Show the human the roadmap, the list of open questions in `needs-input/`, and the
-ticket titles for the first milestone. When they approve, set `Spec: signed off` with
+Turn each question still on `docs/open-questions.md` into a ticket in
+`tickets/needs-input/`, with its options and your recommended answer, and link the
+`OPEN:` mark in the doc to that ticket. Empty the list: from here on, open questions
+live as tickets, in one place.
+
+Show the human the roadmap, the scope from `docs/knowledge.md`, the questions in
+`needs-input/`, and the ticket titles for the first milestone. When they approve, set `Spec: signed off` with
 the date in `STATUS.md`, and commit everything as "Spec the project".
 
 Tell them the next step is `loop-run`. Do not start it unasked.
 
 ## Done when
 
-The priority order is written; every milestone has Goal, Done when and Shown by; a
+`docs/knowledge.md` holds every item the human raised, each under one heading with an
+explanation; `docs/open-questions.md` is empty; the priority order is written; every
+milestone has Goal, Done when and Shown by; a
 fresh agent's audit of the first milestone reports no gap that needs the human, or
 every such gap has a ticket in `needs-input/`; the first milestone has tickets in
 `open/`; and the human has signed off.
