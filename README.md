@@ -27,7 +27,7 @@ Add `-g` to install for every project, or `-a claude-code codex` to choose agent
 
 | Step | Skill | What happens |
 |---|---|---|
-| 1 | `loop-init` | Asks a few setup questions and creates the loop's files in your project. Works on a new project or an existing codebase. If the project already has its own tickets, docs or rules, it surveys them and asks you how the loop should fit around them before it changes anything. |
+| 1 | `loop-init` | Asks a few setup questions and creates the loop's files in your project. Works on a new project or an existing codebase. If the project already has its own tickets, docs or rules, it surveys them, shows you what migrating them to the loop's layout would change, and recommends doing so. You choose, and nothing changes before you have. |
 | 2 | `loop-spec` | Interviews you until the docs have no gaps an agent would trip on, writes the roadmap of milestones, and files the first tickets. |
 | 3 | `loop-run` | Runs the loop until a milestone is ready for your review or nothing workable is left. |
 

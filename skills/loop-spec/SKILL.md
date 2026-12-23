@@ -165,11 +165,12 @@ start a second agent, do this research yourself between questions.
 - Read anything the human has already written: a README, notes, old specs, the note
   inbox at `.agent-notes/inbox.md`. Put what they contain into the record first, so
   that you do not ask for what is already written.
-- If `.loop/local.md` exists, the project was adopted with its own docs and tickets.
-  Use the documents it points to as they are: read them, fill `docs/knowledge.md` from
-  them, and write new material into them, not into new files beside them. Treat what
-  they say as written by the human, and ask about anything that looks out of date.
-  Draft a new document only for a subject none of them covers.
+- If `.loop/local.md` maps any of the loop's docs to the project's own files, the
+  human chose to keep those. Use the documents it points to as they are: read them,
+  fill `docs/knowledge.md` from them, and write new material into them, not into new
+  files beside them. Treat what they say as written by the human, and ask about
+  anything that looks out of date. Draft a new document only for a subject none of
+  them covers.
 - If `kind = "existing"` in `.loop/config.toml`: survey the codebase and draft
   `docs/architecture.md` and a `docs/features/<name>.md` for each feature you find,
   describing what the code does today. Mark every statement you inferred from code as

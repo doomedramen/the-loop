@@ -1,21 +1,44 @@
 # Adopting a project that has its own ways
 
 Use this when the project already has a ticket system, docs, a roadmap, or rules for
-how agents and people work in it. The loop must fit around what is there. The human
-built those ways for reasons you cannot see from the files.
+how agents and people work in it.
 
-Three principles hold throughout:
+The human ran `loop-init` because they want this project to work the loop's way. So
+**migrating to the loop's way is the recommended choice in every decision below**, and
+you say so. One layout that every brief matches exactly is more dependable than a
+project-specific mapping that each agent has to translate on every step. Keeping one
+of the project's own ways is the exception, and it needs a reason from the short list
+in "When to recommend keeping something".
 
-- **The project's ways stay** unless the human chooses to change them.
+Three things hold throughout:
+
+- **Recommend the migration; let the human choose.** In every question, the migrate
+  option comes first and is marked as recommended. The human can still pick otherwise.
 - **Survey first, ask second, change last.** Nothing in the project is edited, moved or
-  created until the human has answered every decision below.
+  created until the human has answered.
 - **One commit, easy to undo.** Everything adoption changes lands in the one "Set up
-  the loop" commit, and you tell the human the command that reverts it.
+  the loop" commit, and you tell the human the command that reverts it. Files are moved
+  with `git mv`, so history follows them and nothing is lost.
 
-The outcome is `.loop/local.md`: the record of where this project keeps things and
-where its rules differ from the loop's. Every agent reads it straight after
-`.loop/LOOP.md`, and it wins where they disagree (rule L15). So the loop's briefs keep
-using the loop's own names, and `local.md` says what each is called here.
+## When to recommend keeping something
+
+Recommend keeping one of the project's own ways only when one of these is true, and
+name which one when you ask:
+
+- **Something outside this repository depends on it** and cannot be changed in the
+  same commit: another repository that links to the tickets by path, a sync with an
+  outside tracker, a published URL.
+- **It guards against harm the loop knows nothing about**: a rule about hardware,
+  security, licensing, money or a legal duty.
+
+These are not reasons to keep something:
+
+- **Size.** Converting five hundred tickets is mechanical work. Do it.
+- **Tooling inside the repository.** A script, hook or CI job that checks the old
+  format is updated in the same commit.
+- **Habit.** "It has always been this way" is exactly what the human asked to change.
+- **Your own caution.** The change is one revertable commit that the human approves
+  after seeing a sample.
 
 ## 1. Survey
 
@@ -27,125 +50,141 @@ Read only. On a large repository, give this to a fresh agent and take its report
   states these rules; any script, hook or CI job that checks tickets.
 - **Docs**: what exists and where; which documents answer "what is this for", "how is
   it built", "what must each feature do", "what was decided and why"; any rule about
-  how docs are written or cited.
+  how docs are written or cited; what links to them from code and from other docs.
 - **Rules for working here**: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and anything
-  they point to. Note every rule about branches, worktrees, merging, pushing, review,
-  commit messages, and what must pass before work lands.
+  they point to. Sort each rule into one of two kinds:
+  - *workflow*: branches, worktrees, merging, pushing, review, commit messages, how
+    tickets and docs are handled. The loop has its own answer for each of these.
+  - *project*: what the software must or must not do, and anything guarding hardware,
+    security, licensing or money. The loop has no opinion on these.
 - **Roadmap and status**: any document that orders future work or records what is
   built.
-- **Checks**: hooks and CI jobs, and what each would do to new files in `tickets/`,
-  `docs/` and `.loop/`.
+- **Checks**: hooks and CI jobs, and which of them would be affected by moved tickets
+  or docs.
+- **Outside dependencies**: anything outside this repository that refers to its
+  tickets or docs by path.
 
-## 2. Show the human what you found
+## 2. Show the human the migration
 
-One short table, before any question: what the project has, what the loop expects, and
-whether they fit as they are. For example:
+One short table, before any question: what the project has now, and what it becomes.
+For example:
 
-| Area | Here | The loop expects | Fit |
-|---|---|---|---|
-| Ticket states | `open`, `in-progress`, `needs-review`, `done` | `draft`, `open`, `in-progress`, `review`, `needs-input`, `done` | two states missing, one to map |
-| Priority | `low`, `medium`, `high` | `P1`, `P2`, `P3` | map |
-| Merging | pull requests only | fast-forward to `main` | conflict |
+| Area | Now | After migration |
+|---|---|---|
+| Ticket states | `open`, `in-progress`, `needs-review`, `done` | `draft`, `open`, `in-progress`, `review`, `needs-input`, `done`; `needs-review` becomes `draft` |
+| Priority | `low`, `medium`, `high` | `P3`, `P2`, `P1` |
+| Architecture doc | `DESIGN.md` | `docs/architecture.md`, 41 links updated |
+| Merging | pull requests | the loop's merger, fast-forward to `main` |
+| Ticket lint script | checks the old fields | updated to check the new ones |
 
-## 3. Decide, one question at a time
+Then list, separately, anything you would keep and the reason from the list above.
 
-Ask each decision with the option you recommend and why. Skip a decision when the
-survey found nothing in that area.
+## 3. Decide
 
-### Tickets: map or migrate
+Start with one question, with these options in this order:
 
-- **Map**: the project's layout, names and fields stay. `local.md` records which of
-  the project's states and fields stand for each of the loop's. Recommend this when
-  there are many live tickets, when tooling checks the ticket format, or when other
-  people or repositories refer to the tickets.
-- **Migrate**: the existing tickets are converted to the loop's layout. Recommend this
-  when there are few tickets and nothing checks their format.
+1. **Migrate everything to the loop's way** (recommended). Keep only the items you
+   listed with a reason.
+2. **Decide area by area.**
+3. **Keep the project's ways and map the loop onto them.**
 
-For **map**, settle each row with the human:
+Use the harness's question tool if it has one, with option 1 marked as recommended.
 
-- Each loop state (`draft`, `open`, `in-progress`, `review`, `needs-input`, `done`):
-  which existing state stands for it. A loop state with no counterpart gets a new
-  folder or value, named in the project's own style. Adding one is allowed; renaming
-  or removing an existing one is not.
-- Each loop field (`milestone`, `priority`, `area`, `raised-by`, `owner`, `branch`,
-  `rejections`, `blocked-by`): the existing field that carries it, and how its values
-  translate (`high` is `P1`). A field with no counterpart is added to a ticket when the
-  loop first touches that ticket; existing tickets are not rewritten in bulk.
-- Identity and archive: the project's filename scheme and its rule for where finished
-  tickets go are kept as they are.
+- On **1**: go to "Migrating", and ask only "Existing tickets" below.
+- On **2**: ask each area in turn. In each, the migrate option is first and
+  recommended unless a reason from the list applies to that area.
+- On **3**: go to "Mapping". Do not argue the point, but say once what it costs: every
+  agent translates names on every step, which is the less dependable setup.
 
-For **migrate**, convert two real tickets first and show the human the before and
-after. Convert the rest only once they approve the result. Move files with `git mv` so
-history follows, and list any script or hook that will need changing because of it.
+### The areas
+
+- **Tickets**: migrate to the loop's folders, fields and filename scheme
+  (recommended), or map.
+- **Docs**: move into the loop's layout under `docs/` with every link updated
+  (recommended), or leave in place and index.
+- **Workflow rules**: replace with the loop's rules (recommended), or keep the
+  project's. Project rules are never part of this question: they always stay.
+- **Roadmap and status**: convert to the loop's `ROADMAP.md` and `STATUS.md`
+  (recommended), or keep and map.
 
 ### Existing tickets: may the loop work them?
 
-An old backlog often holds stale or half-agreed work. Ask which tickets the loop may
-pick up:
+Always ask this one; it is about trust in the backlog, not about layout.
 
-- all open tickets, as they are;
-- none yet: they move to the draft state, and the human promotes the ones they want
-  (recommend this for a backlog nobody has reviewed recently);
+- all open tickets, as they are (recommended when the backlog is current);
+- none yet: they go to `draft/`, and the human promotes the ones they want
+  (recommended when many tickets are old or nobody has reviewed them recently);
 - only those the human assigns to the first milestone during `loop-spec`.
 
-### Docs: index or reorganise
+## Migrating
 
-- **Index** (recommend): every document stays where it is. The map in `local.md`
-  points the loop's doc names at the project's files, for example "architecture" at
-  `DESIGN.md`. The loop adds only what is missing, such as `docs/knowledge.md` and the
+Show before you convert. For tickets and for docs, convert two real examples first and
+show the human the before and after. Carry on with the rest once they approve.
+
+- **Tickets.** Move every ticket into the loop's folder for its state, rename it to
+  the loop's filename scheme, and rewrite its frontmatter to the loop's fields,
+  translating values (`high` to `P1`). Keep the whole body. Where the old system had a
+  field the loop lacks, keep its value as a line under `## Notes`. Leave `milestone`
+  empty where it cannot be known yet; `loop-spec` assigns it. Replace the old ticket
+  rules document with the loop's `tickets/README.md`.
+- **Docs.** Move each document to its place in the loop's layout: what the project is
+  for into `docs/goals.md`, how it is built into `docs/architecture.md`, each feature
+  into `docs/features/`, each decision into `docs/decisions/` in the loop's record
+  format. Update every link and citation that pointed at the old location, in code and
+  in docs. A document that fits nowhere stays where it is and gets a row in the map in
+  `docs/README.md`.
+- **Workflow rules.** Remove the superseded workflow rules from `AGENTS.md` and the
+  files it points to, so that two sets of rules do not contradict each other, and add
+  the loop's section. Leave every project rule where it is. Show the human the diff of
+  `AGENTS.md` before the commit.
+- **Roadmap and status.** Rewrite the roadmap in the loop's shape, carrying its content
+  over as draft milestones for `loop-spec` to confirm with the human. Move "what is
+  built" into the loop's `STATUS.md`.
+- **Tooling.** Update each script, hook and CI job that reads the old ticket or doc
+  layout so that it reads the new one. Run it afterwards. Never bypass a hook; if one
+  cannot be made to pass, stop and tell the human.
+- **Anything kept**, and every choice made, is recorded in `.loop/local.md`.
+
+## Mapping
+
+For an area the human chose to keep. The project's layout and names stay, and
+`.loop/local.md` records what each of the loop's names means here. Every agent reads
+that file straight after `.loop/LOOP.md`, and it wins where they disagree (rule L15).
+
+- **Ticket states.** For each loop state (`draft`, `open`, `in-progress`, `review`,
+  `needs-input`, `done`): which existing state stands for it. A loop state with no
+  counterpart gets a new folder or value, named in the project's own style.
+- **Ticket fields.** For each loop field (`milestone`, `priority`, `area`, `raised-by`,
+  `owner`, `branch`, `rejections`, `blocked-by`): the existing field that carries it
+  and how its values translate. A field with no counterpart is added to a ticket when
+  the loop first touches it.
+- **Docs.** The map in `local.md` points each of the loop's doc names at the project's
+  file. The loop adds only what is missing, such as `docs/knowledge.md` and the
   decision procedure.
-- **Reorganise**: documents are moved into the loop's layout. Offer this only if the
-  human asks; moving docs breaks links and citations.
-
-If the project has its own format or folder for decision records, keep it and map it.
-The loop's decision procedure still applies; `local.md` says where records go.
-
-### Rules that conflict
-
-Compare the project's rules with `templates/LOOP.md` and the briefs in
-`templates/roles/`. For each conflict, say what the project does, what the loop would
-do, and ask which applies. The project's rule is the default. Common ones:
-
-- how work lands: pull requests against fast-forward merges to `main`; whether an
-  agent may push at all;
-- who must review: a rule that a human reviews every change turns `human_review` on;
-- where worktrees live and how branches are named;
-- commit message rules and trailers;
-- rules about what may be cited or linked from code and docs.
-
-A project rule that the loop cannot work under at all (for example "agents never
-commit") is a stop: tell the human plainly, and set nothing up until they decide.
-
-### Roadmap and status
-
-- If a roadmap exists: keep it. Ask what the loop's milestones are in its terms (its
-  phases, streams or releases). `loop-spec` adds the fields each milestone needs
-  (`Done when`, `Shown by`, `Planned`, `Signed off`) under the project's own headings.
-- If a status document exists: keep it, and record in `local.md` where "what is built"
-  is written.
-
-### Checks
-
-For each hook or CI job that would reject the loop's files or commits, ask whether to
-exclude the loop's paths from it or to make the loop's files satisfy it. Never bypass
-a hook.
+- **Workflow rules.** Each kept rule is written in `local.md` with the loop rule or
+  brief it replaces. A kept rule the loop cannot work under at all (for example
+  "agents never commit") is a stop: tell the human plainly and set nothing up until
+  they decide.
+- Where an existing file is kept in a place a loop template would go, put the loop's
+  version in `.loop/` (the loop's ticket rules become `.loop/tickets.md`) and record
+  the location in `local.md`.
 
 ## 4. Apply
 
-1. Write `.loop/local.md` from `templates/local.md`, filling every section from the
-   decisions. Leave out a section that has nothing in it.
-2. Create the states or folders the human agreed to add. Carry out a migration if one
-   was chosen.
-3. Do step 3 of the main skill, with these changes: where the human chose to keep an
-   existing file, do not copy the template over it. Put the loop's own version in
-   `.loop/` instead (the loop's ticket rules become `.loop/tickets.md`) and record the
-   location in `local.md`.
-4. After the commit, tell the human the one command that undoes it:
+1. Carry out the migration, the mapping, or both, as decided.
+2. Write `.loop/local.md` from `templates/local.md`. After a full migration it holds
+   only the kept items and "Decided at adoption". Leave out sections with nothing in
+   them.
+3. Do step 3 of the main skill for everything not already in place.
+4. Run the project's checks and its updated tooling. They must pass before the commit.
+5. After the commit, tell the human the one command that undoes all of it:
    `git revert <hash>`.
 
 ## Done when
 
-Every row of the survey table has a decision recorded in `.loop/local.md`; no existing
-file was changed except in a way the human approved; every loop state has a place in
-the project; and you have opened three existing tickets and, using only `local.md` and
-the project's ticket rules, worked out each one's state, priority and milestone.
+The human has answered the first question and every question that followed from it;
+each choice is recorded in `.loop/local.md`; for every migrated area, nothing of the
+old layout remains and no link points at an old location; for every kept area,
+`local.md` maps it; the checks pass; and you have opened three tickets and worked out
+each one's state, priority and milestone from the loop's ticket rules, with `local.md`
+only where an area was kept.

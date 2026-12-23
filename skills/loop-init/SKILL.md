@@ -27,9 +27,11 @@ Running the work is `loop-run`.
 - Does the project have its own ways already: a ticket system, docs, a roadmap or
   status document, or rules for working in it (`AGENTS.md`, `CLAUDE.md`,
   `CONTRIBUTING.md`)? Then this is an **adoption**: follow
-  [`adoption.md`](adoption.md) now, before step 2. It surveys what is there, puts each
-  choice to the human, and changes nothing until they have answered.
-- Init never overwrites or deletes existing content on its own judgement.
+  [`adoption.md`](adoption.md) now, before step 2. It surveys what is there and
+  recommends migrating it to the loop's way. The human chooses, and nothing changes
+  until they have.
+- Outside what the human approves in an adoption, init leaves existing content as it
+  is.
 
 ### 2. Ask the setup questions
 
@@ -91,9 +93,9 @@ Write the roles under `[harness.<your harness>.roles]` in the config.
   `templates/AGENTS-section.md` to it, or create it with that section.
 - `CLAUDE.md` holds the single line `@AGENTS.md`. If a `CLAUDE.md` with other content
   exists, ask the human before moving that content into `AGENTS.md`.
-- Where an existing file collides with a template, do what the human chose during
-  adoption. Without a choice, keep the existing file, put the loop's version in
-  `.loop/`, and record the location in `.loop/local.md`.
+- Where an existing file sits where a template goes, the adoption has already settled
+  it: migrated content is in the loop's file, and a kept file is recorded in
+  `.loop/local.md` with the loop's version beside it in `.loop/`.
 - If the harness supports agent definitions with their own model, create one per role
   so the orchestrator can dispatch by name. See [`harnesses.md`](harnesses.md).
 

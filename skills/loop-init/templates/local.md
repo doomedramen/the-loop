@@ -1,12 +1,13 @@
 # Local rules
 
-How this project differs from the loop's defaults. Read this straight after
+What this project does differently from the loop's defaults. Read this straight after
 `.loop/LOOP.md`. Where it disagrees with that file or with a brief in `.loop/roles/`,
-this file wins (rule L15). A refresh of the loop never replaces it. The human may edit
-it at any time.
+this file wins (rule L15). Anything not listed here follows the loop exactly. A refresh
+of the loop never replaces this file, and the human may edit it at any time.
 
 The loop's briefs use the loop's own names for files, ticket states and ticket fields.
-The tables below say what each one is in this project.
+A table below appears only for an area the project kept in its own form, and says what
+each name is here. Delete the sections that do not apply.
 
 ## Where things are
 

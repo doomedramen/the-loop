@@ -3,8 +3,8 @@
 How work runs in this project. Every agent reads this file before it does anything.
 Rules have IDs so that a review can cite them ("violates L2").
 
-If `.loop/local.md` exists, read it next. It says where this project keeps things and
-where its rules differ from the ones below, and it wins (L15).
+If `.loop/local.md` exists, read it next. It lists what this project does differently
+from the rules below, and it wins (L15).
 
 ## Where things are
 
@@ -74,9 +74,9 @@ where its rules differ from the ones below, and it wins (L15).
   may add new ticket files. Two exceptions: the merger closes a ticket as part of
   landing its branch, and a researcher may close or merge tickets in `open/` and
   `draft/`.
-- **L15. The project's ways come first.** A project that had its own ticket system,
-  docs or rules before the loop keeps them, and `.loop/local.md` records how. Where
-  `local.md` disagrees with this file or with a brief, `local.md` wins. The briefs use
-  the loop's names for files, ticket states and ticket fields; wherever one is named,
-  use what `local.md` says it is called here. The human may add a local rule to that
-  file at any time.
+- **L15. Local rules win.** `.loop/local.md` records anything this project does
+  differently from this file: something of its own that the human chose to keep, or a
+  rule they added. Where `local.md` disagrees with this file or with a brief,
+  `local.md` wins. The briefs use the loop's names for files, ticket states and ticket
+  fields; where `local.md` gives one a different name here, use that name. Anything
+  `local.md` does not mention follows this file exactly.
