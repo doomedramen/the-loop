@@ -45,7 +45,7 @@ recommendation, so the human confirms more than they type.
    (running a game, a long test suite, anything that uses the GPU).
 4. **Queue**: how heavy commands are kept from overlapping. Check which queue tools
    are installed.
-   - `agentq`, if installed: prefix `agentq run -g heavy --`.
+   - `qrun`, if installed: prefix `qrun run -g heavy --`.
    - `pueue`, if installed or the human prefers a standard tool: build the prefix from
      `pueue add --help` so that it waits for the job and returns its output.
    - Neither: suggest installing `pueue`. If the human declines, set `queue = "none"`;
@@ -132,7 +132,9 @@ adding only what is missing:
 
 - `AGENTS.md`: replace the `## The loop` section with `templates/AGENTS-section.md`.
   Leave the rest of the file alone.
-- `.loop/config.toml`: keys that are new in the template, with their defaults.
+- `.loop/config.toml`: keys that are new in the template, with their defaults. If
+  `[heavy]` still names `agentq`, the old name of `qrun`: once `qrun` is installed,
+  change `queue` and the start of `prefix` to `qrun`. Until then leave them.
 - `docs/README.md`: rows of the template's "Map" table that the project's table lacks.
 - `docs/research/README.md`: if it is missing, create it from the template and tell the
   human it holds the research agenda, with two starting tracks for them to edit. If
