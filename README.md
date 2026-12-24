@@ -67,7 +67,7 @@ so a session can end at any point and the next one picks up where it stopped.
   sorts the notes you dropped in and tidies the ticket list.
 - **Each ticket gets its own git worktree**, so agents can work in parallel. Heavy
   commands, such as running the project, go through a job queue
-  (qrun or
+  ([qrun](https://github.com/doomedramen/qrun) or
   [pueue](https://github.com/Nukesor/pueue)) so two agents never fight over the
   machine.
 - **A milestone ends with a review pack**: the project running for you to try, with

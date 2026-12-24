@@ -45,7 +45,8 @@ recommendation, so the human confirms more than they type.
    (running a game, a long test suite, anything that uses the GPU).
 4. **Queue**: how heavy commands are kept from overlapping. Check which queue tools
    are installed.
-   - `qrun`, if installed: prefix `qrun run -g heavy --`.
+   - [`qrun`](https://github.com/doomedramen/qrun), if installed: prefix
+     `qrun run -g heavy --`.
    - `pueue`, if installed or the human prefers a standard tool: build the prefix from
      `pueue add --help` so that it waits for the job and returns its output.
    - Neither: suggest installing `pueue`. If the human declines, set `queue = "none"`;
