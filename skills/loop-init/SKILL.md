@@ -43,14 +43,12 @@ recommendation, so the human confirms more than they type.
 2. **Run**: the command that starts the project so a person can look at it.
 3. **Heavy commands**: which of those must not run twice at once on this machine
    (running a game, a long test suite, anything that uses the GPU).
-4. **Queue**: how heavy commands are kept from overlapping. Check which queue tools
-   are installed.
-   - [`qrun`](https://github.com/doomedramen/qrun), if installed: prefix
-     `qrun run -g heavy --`.
-   - `pueue`, if installed or the human prefers a standard tool: build the prefix from
-     `pueue add --help` so that it waits for the job and returns its output.
-   - Neither: suggest installing `pueue`. If the human declines, set `queue = "none"`;
-     the loop then runs one implementer at a time.
+4. **Queue**: how heavy commands are kept from overlapping. Check whether
+   [`qrun`](https://github.com/doomedramen/qrun) is installed.
+   - Installed: prefix `qrun run -g heavy --`.
+   - Not installed: suggest it (`cargo install --git https://github.com/doomedramen/qrun`).
+     If the human declines, set `queue = "none"`; the loop then runs one implementer at
+     a time.
 5. **Parallel implementers**: how many at once. Recommend 2 with a queue, 1 without.
 6. **Push**: push `main` after each merge? Default yes. Skip if there is no remote.
 7. **Human review of tickets**: default no (a reviewer agent's approval closes a

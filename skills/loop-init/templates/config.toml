@@ -12,7 +12,7 @@ run = ""                # starts the project so a person can look at it
 
 # Commands that must not run twice at once on this machine.
 [heavy]
-queue = "none"          # "qrun", "pueue", or "none" (then max_parallel is treated as 1)
+queue = "none"          # "qrun" or "none" (then max_parallel is treated as 1)
 commands = []           # names from [commands], for example ["run", "test"]
 prefix = ""             # put in front of a heavy command, for example "qrun run -g heavy --"
 
