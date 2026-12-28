@@ -69,6 +69,10 @@ so a session can end at any point and the next one picks up where it stopped.
   commands, such as running the project, go through a job queue
   ([qrun](https://github.com/doomedramen/qrun)) so two agents never fight over the
   machine.
+- **Problems with the tools reach their makers.** When an agent finds a bug in the loop
+  or in the queue, or has an idea for one of them, it writes a GitHub issue without
+  anything private from your project. You see the text first, and it is posted only if
+  you say yes.
 - **A milestone ends with a review pack**: the project running for you to try, with
   screenshots, video or sound as fits, the decisions agents made, and the questions
   still open. The next milestone starts after you sign off.
