@@ -4,7 +4,8 @@ description: >
   Set up the loop in a project: the tickets folders, living docs, roadmap, config and
   role briefs that let agents build the project ticket by ticket. Use when the user
   says "/loop-init", asks to set up or install the loop in a project, or asks to
-  refresh a project's loop files after updating this skill.
+  update or refresh the loop in one project or in several, to bring in newer rules and
+  guidance.
 ---
 
 # Loop init
@@ -23,7 +24,9 @@ Running the work is `loop-run`.
 
 - Is this a git repository? If not, it will become one in step 5.
 - Is there code already? Then `kind` is `existing`; otherwise `new`.
-- Is `.loop/` already there? Then this is a **refresh**: go to "Refresh" below.
+- Is `.loop/` already there? Then this is an **update**: follow
+  [`update.md`](update.md) and nothing else on this page. Do the same when the human
+  asks to update several projects, wherever you were started.
 - Does the project have its own ways already: a ticket system, docs, a roadmap or
   status document, or rules for working in it (`AGENTS.md`, `CLAUDE.md`,
   `CONTRIBUTING.md`)? Then this is an **adoption**: follow
@@ -66,6 +69,7 @@ Copy each template into the project, then fill in the answers.
 | Template | Goes to |
 |---|---|
 | `templates/LOOP.md` | `.loop/LOOP.md` |
+| `templates/VERSION` | `.loop/VERSION` |
 | `templates/config.toml` | `.loop/config.toml` |
 | `templates/roles/*.md` | `.loop/roles/` |
 | `templates/tickets-README.md` | `tickets/README.md` |
@@ -73,6 +77,7 @@ Copy each template into the project, then fill in the answers.
 | `templates/docs-README.md` | `docs/README.md` |
 | `templates/decisions-README.md` | `docs/decisions/README.md` |
 | `templates/research-README.md` | `docs/research/README.md` |
+| `templates/checks.md` | `docs/checks.md`, with the checks from step 2 and any hooks and CI the project has |
 | `templates/ROADMAP.md` | `ROADMAP.md` |
 | `templates/STATUS.md` | `STATUS.md` |
 
@@ -115,35 +120,6 @@ Every file and folder named in step 3 exists in the project, `git status` shows
 a question the human answered, `AGENTS.md` points to `.loop/LOOP.md`, the commit
 exists, and, for an adoption, the "Done when" of `adoption.md` holds.
 
-## Refresh
+## Update
 
-When `.loop/` already exists, the human has updated this skill and wants the newer
-rules and briefs. Replace `.loop/LOOP.md`, `.loop/roles/*.md`, `tickets/README.md`,
-`tickets/TEMPLATE.md` and `docs/decisions/README.md` from the templates. Show the diff
-first if any of them was edited in the project. A brief that is new in the templates is
-added by the same copy.
-
-`.loop/local.md` is the project's own and is never touched by a refresh. Where it maps
-one of the files above to another location, refresh the file at that location.
-
-Files that hold the project's own content are never replaced. Bring them up to date by
-adding only what is missing:
-
-- `AGENTS.md`: replace the `## The loop` section with `templates/AGENTS-section.md`.
-  Leave the rest of the file alone.
-- `.loop/config.toml`: keys that are new in the template, with their defaults. If
-  `[heavy]` still names `agentq`, the old name of `qrun`: once `qrun` is installed,
-  change `queue` and the start of `prefix` to `qrun`. Until then leave them.
-- `docs/README.md`: rows of the template's "Map" table that the project's table lacks.
-- `docs/research/README.md`: if it is missing, create it from the template and tell the
-  human it holds the research agenda, with two starting tracks for them to edit. If
-  it exists, leave it alone: the agenda is the human's.
-- `ROADMAP.md`: a `Planned` line on each milestone that has none. Set it to `not yet`
-  if the milestone has no tickets, otherwise to the date of its oldest ticket.
-- `STATUS.md`: if "Waiting on you" holds a list, replace that section with the
-  template's, which points at the folders.
-- Folders and `.gitignore` lines from step 3 that do not exist yet, and
-  `.loop/state.toml` if it is missing.
-
-Leave everything else in `docs/`, `ROADMAP.md`, `STATUS.md` and every ticket untouched.
-Commit as "Refresh the loop".
+A project that already has the loop is brought up to date by [`update.md`](update.md).

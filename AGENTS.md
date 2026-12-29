@@ -11,6 +11,8 @@ for every project that uses the loop.
   discovers; keep it flat.
 - `skills/loop-init/adoption.md`: how `loop-init` moves a project that already has its
   own tickets, docs and rules over to the loop's way.
+- `skills/loop-init/update.md`: how `loop-init` brings a project that already has the
+  loop up to the current version, with a note for each version.
 - `skills/loop-init/templates/`: the files `loop-init` copies into a project. These are
   the single source of the method (the rules, the ticket format, the role briefs).
 - `README.md`: for people deciding whether to use the loop.
@@ -46,9 +48,11 @@ for every project that uses the loop.
   a row in `templates/local.md` in the same commit.
 - **State the wanted behaviour.** Write what the agent should do. Use a prohibition
   only for a hard limit, and pair it with what to do instead.
-- **A template change needs a refresh path.** Projects already set up get the change
-  through `loop-init`'s "Refresh" section. If a change needs more than replacing the
-  file (a new config key, a new folder), update that section in the same commit.
+- **A template change needs an update path.** Projects already set up get the change
+  through `skills/loop-init/update.md`. When a change is ready to publish, raise the
+  number in `templates/VERSION` and in step 1 of `skills/loop-run/SKILL.md`, and add a
+  version note to `update.md`: what is new for the human, and what an update must do
+  beyond replacing files. Changes that have not been published yet share one version.
 
 ## Checking a change
 
@@ -56,6 +60,12 @@ for every project that uses the loop.
 npx skills add . --list
 ```
 
-It must list exactly `loop-init`, `loop-spec` and `loop-run`. Then read the changed
-file once as the agent that will receive it, with no other context: every path it
-names must exist, and every step must end in something checkable.
+It must list exactly `loop-init`, `loop-spec` and `loop-run`. The two version numbers
+must agree:
+
+```sh
+cat skills/loop-init/templates/VERSION; grep -o 'version [0-9]* of the loop' skills/loop-run/SKILL.md
+```
+
+Then read the changed file once as the agent that will receive it, with no other
+context: every path it names must exist, and every step must end in something checkable.

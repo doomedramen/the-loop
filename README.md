@@ -31,6 +31,20 @@ Add `-g` to install for every project, or `-a claude-code codex` to choose agent
 | 2 | `loop-spec` | Interviews you until the docs have no gaps an agent would trip on, writes the roadmap of milestones, and files the first tickets. |
 | 3 | `loop-run` | Runs the loop until a milestone is ready for your review or nothing workable is left. |
 
+## Update
+
+The loop's files are copied into your project, so a project keeps the version it was
+set up with until you update it. Get the newest skills, then ask your agent to "update
+the loop":
+
+```sh
+npx skills update loop-init loop-spec loop-run
+```
+
+It replaces the rules and briefs, adds new settings, and leaves your docs, tickets and
+local rules alone. To do many projects in one go, name the folder they are in: "update
+the loop in every project under ~/code". `loop-run` tells you when a project is behind.
+
 ## What it puts in your project
 
 ```text
@@ -65,6 +79,10 @@ so a session can end at any point and the next one picks up where it stopped.
   (study similar projects for ideas) and inwards (run your project, look hard at it,
   and file what is wrong). Defects become tickets; ideas are proposed to you. It also
   sorts the notes you dropped in and tidies the ticket list.
+- **A tune-up now and then.** After the first milestone or 25 turns, and every 25 from then on,
+  an agent measures what building, testing and waiting cost, decides which checks should
+  run on commit, before a merge, in CI or on a schedule, and files a few tickets to make
+  the work faster. No check is dropped, and no new tool added, without your yes.
 - **Each ticket gets its own git worktree**, so agents can work in parallel. Heavy
   commands, such as running the project, go through a job queue
   ([qrun](https://github.com/doomedramen/qrun)) so two agents never fight over the
@@ -89,7 +107,7 @@ so a session can end at any point and the next one picks up where it stopped.
 
 ```text
 skills/
-  loop-init/     SKILL.md, adoption.md, harnesses.md, templates/ (the files copied into a project)
+  loop-init/     SKILL.md, adoption.md, update.md, harnesses.md, templates/ (the files copied into a project)
   loop-spec/     SKILL.md
   loop-run/      SKILL.md
 ```
