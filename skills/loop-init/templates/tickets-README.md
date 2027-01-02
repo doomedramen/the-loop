@@ -58,9 +58,11 @@ Copy [`TEMPLATE.md`](TEMPLATE.md).
 - **Question**: only in `needs-input/`. The question, the options considered, and the
   option the agent would choose.
 - **Answer**: written by the human, under `## Answer`. The loop moves an answered
-  ticket back to `open/` by itself, except one with an `## Issue` (below).
+  ticket back to `open/` by itself, except one with an `## Issue` (below). If the ticket
+  is parked again, the old question and answer move to the log.
 - **Issue**: only in a ticket about one of the loop's tools. See "Issues for the tools".
-- **Log**: dated entries. The closing entry names what changed and the evidence
+- **Log**: dated entries. A `Rejected at <commit>` entry holds the reasons a review or a
+  merge sent the ticket back. The closing entry names what changed and the evidence
   (command and result, commit hash).
 
 ## Order of work

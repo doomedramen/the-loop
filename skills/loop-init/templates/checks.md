@@ -18,6 +18,10 @@ project's one place for commands, named below.
 | CI | Other systems and versions, slow end-to-end tests | holds nobody up | |
 | Scheduled | Long random trials, dependency audits, benchmarks | as long as needed | |
 
+With `review_fail_fast = true` in `.loop/config.toml`, a review may reject on a quick
+probe before it runs the "Before a merge" checks. Every one of them still runs before an
+approval and again before the merge.
+
 **Before a release every check on this page has passed**, whatever its stage. Each
 milestone's review pack shows the newest result of each.
 

@@ -91,6 +91,17 @@ These hold the project's own content. Add only what is missing.
 Newest first. "New" is what to tell the human. "To do" is what the steps above do not
 cover.
 
+### Version 2
+
+- **New**: a ticket that is parked a second time waits for a new answer; before, the old
+  answer reopened it. The reasons for a rejection are saved in the ticket's log in the
+  same commit that sends it back, so they survive a session that ends there.
+  `review_fail_fast` in `.loop/config.toml` lets a review reject on a quick probe before
+  it runs the full checks. It is off; the cost of turning it on is that other faults may
+  surface a review later, and each rejection counts towards `max_rejections`.
+- **To do**: if `docs/checks.md` was there already, add the template's paragraph about
+  `review_fail_fast` below its table.
+
 ### Version 1
 
 - **New**: a tune-up, a turn that measures what building, testing and waiting cost and

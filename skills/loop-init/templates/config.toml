@@ -21,6 +21,7 @@ max_parallel = 1        # implementers working at the same time
 research_every = 4      # every fourth turn is a research turn
 tune_up_every = 25      # turns between tune-ups; the first may come sooner, after a milestone; 0 = never
 max_rejections = 3      # times a review or merge sends a ticket back before it is parked
+review_fail_fast = false # true: a review may reject on a quick probe before the full checks; saves time, but other faults may surface a review later
 push = true             # the merger pushes main after each merge
 human_review = false    # true: merged tickets wait in review/ for the human
 pause_at_milestone = true

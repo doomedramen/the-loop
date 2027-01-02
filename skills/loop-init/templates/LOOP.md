@@ -68,7 +68,8 @@ from the rules below, and it wins (L15).
 - **L12. State lives in files; reports are short.** Everything the loop needs to resume
   is in `tickets/`, `ROADMAP.md`, `STATUS.md` and `.loop/`. An agent's final report to
   the orchestrator is at most five lines: ticket, outcome, branch, evidence, anything
-  parked. Detail goes in the ticket log.
+  parked. Detail goes in the ticket log. The reasons for a rejection or a merge conflict
+  may take more lines, because the orchestrator writes them into that log.
 - **L13. A milestone is the human's review gate.** When a milestone's tickets are done,
   the loop builds a review pack and waits for the human to sign off. Later milestones
   must not be built on work the human has not looked at.

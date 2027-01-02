@@ -16,7 +16,7 @@ short: it gets you to the brief and tells you how to behave in this harness.
 ## Steps
 
 1. **Check the loop is set up.** If `.loop/` is missing, tell the human to run
-   `loop-init`, and stop. This skill belongs to version 1 of the loop's files. If
+   `loop-init`, and stop. This skill belongs to version 2 of the loop's files. If
    `.loop/VERSION` is missing or lower, tell the human once that "update the loop"
    brings in the newer rules, and carry on with the files the project has.
 2. **Read the rules**: `.loop/LOOP.md`, then `.loop/local.md` if it exists. The second
@@ -49,7 +49,7 @@ The brief says *what* to dispatch. *How* depends on where you are running:
 
 ## Keep your context small
 
-You must last the whole session. Read ticket frontmatter and the five-line reports.
+You must last the whole session. Read ticket frontmatter and the short reports.
 Leave diffs, logs and docs to the agents you dispatch. All state is in files (L12), so
 if your context does fill up, say so and stop cleanly: a fresh orchestrator resumes
 from "Start" in the brief and loses nothing.

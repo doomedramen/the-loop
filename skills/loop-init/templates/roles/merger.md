@@ -58,4 +58,6 @@ unfinished work.
 ## Report
 
 At most five lines: the branch, *merged* / *conflict* / *push refused*, the commit hash
-on `main`, the check commands and results, tickets filed.
+on `main`, the check commands and results, tickets filed. For a *conflict*, give the
+branch's commit in place of the one on `main`, and as many lines as the reasons need:
+the files and tickets involved, or the failing command and the output that shows why.

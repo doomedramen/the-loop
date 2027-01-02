@@ -14,11 +14,29 @@ who changes them. Each is one small commit made from the main checkout:
 |---|---|---|
 | **Claim** | `open/` to `in-progress/` | `status`, `owner`, `branch` |
 | **To review** | `in-progress/` to `review/` | `status` |
-| **Reject** | `review/` to `in-progress/` | `status`, `rejections` plus 1 |
-| **Park** | to `needs-input/` | `status`; write the question under `## Question`, above `## Log` |
+| **Reject** | `review/` to `in-progress/` | `status`, `rejections` plus 1; the `Rejected` log entry (below) |
+| **Park** | to `needs-input/` | `status`; archive an earlier question (below), then write the new one under `## Question`, above `## Log` |
 | **Reopen** | `needs-input/` to `open/` | `status`, `owner: unassigned`, `rejections: 0` |
 | **Issue** | new in `needs-input/`, later to `done/<YYYY-MM>/` | `status`; see "Issues for the tools" |
 | **Human edits** | none | commit what the human changed under `tickets/`, `docs/`, `.agent-notes/` or `ROADMAP.md` |
+
+**A rejection carries its reasons.** In the same commit as the move, append one entry to
+the ticket's `## Log`: the date, `Rejected at <commit>`, then the reasons and the
+reproducer word for word from the report. The next implementer works from that entry, so
+a session that ends straight after the commit loses nothing.
+
+**A parked ticket holds one question.** If the ticket already has a `## Question`, move
+it and its answer together into one dated log entry, as plain text without headings. Then
+write the new question and leave `## Answer` empty, all in the Park commit. Text under
+`## Answer` reopens a ticket, so an old answer left there would reopen it before the
+human has seen the new question. For example:
+
+1. A ticket asks whether to export CSV. The human answers yes, and it is reopened.
+2. Its next implementer needs to know whether to overwrite existing files. Park it: the
+   log gains "Asked whether to export CSV. Answer: yes.", `## Question` asks about
+   overwriting, and `## Answer` is empty.
+3. A new session finds the empty `## Answer` and leaves the ticket parked until the human
+   answers about overwriting.
 
 You also keep `.loop/state.toml`, which is not committed. It holds `turn` and, once there
 has been a tune-up, `last_tune_up`, the turn it started on.
@@ -38,7 +56,7 @@ the bookkeeping until it reports.
    `## Issue`: that one follows "Issues for the tools". Do this again before each pick.
 4. **Recover in-flight work**, left by an earlier session:
    - each ticket in `in-progress/`: dispatch a fresh implementer to continue on its
-     branch;
+     branch. If its `rejections` is above 0, its brief has the "Reasons to address" line;
    - each ticket in `review/` whose `owner` is not `human`: dispatch a reviewer;
    - each worktree in `.loop/worktrees/` whose branch has no ticket (`research-*`,
      `milestone-*`, `plan-*`, `tune-up-*`): dispatch a merger for it. A `tune-up-*`
@@ -87,9 +105,10 @@ and claim none until its branch is merged.
 5. **On the reviewer's verdict:**
    - *approve*: dispatch a merger.
    - *approve with changes*: dispatch a merger and pass it the follow-ups.
-   - *reject*: commit **Reject**. If `rejections` has now reached `max_rejections`, **Park**
-     the ticket with the reviewers' reasons as the question. Otherwise dispatch a fresh
-     implementer on the same branch with the reasons.
+   - *reject*: commit **Reject**, then dispatch a fresh implementer on the same branch.
+     If this rejection brings `rejections` to `max_rejections`, make **Reject** and
+     **Park** one commit instead, from `review/` straight to `needs-input/`, with the
+     reviewers' reasons as the question.
 6. **On the merger's report:**
    - *merged*: the ticket is done.
    - *conflict*: handle it exactly as a *reject*, with the merger's report as the
@@ -114,11 +133,12 @@ first and follow them. This role file replaces any other you were given.
 Ticket: tickets/<state>/<file>
 Branch: <branch>
 Worktree: .loop/worktrees/<branch>
-Reasons to address: <a reviewer's or merger's reasons, word for word>
+Reasons to address: the newest "Rejected at" entry in the ticket's log
+  <for a branch without a ticket: the merger's report, word for word>
 Follow-ups to file: <a reviewer's follow-ups, word for word>
 Mode: ticket files only
 Feedback: <the human's words on a milestone, word for word>
-Report in at most five lines.
+Report in at most five lines (L12 says when more are allowed).
 ```
 
 A reviewer gets the ticket, branch and worktree and nothing else. Never pass it the

@@ -27,6 +27,19 @@ checkout does not have it. Build output written by the checks is fine.
 5. Probe the failure paths: bad input, empty state, the case the ticket did not name.
 6. Check the diff stays inside the ticket. Unrelated changes belong in their own ticket.
 
+## Rejecting early
+
+Only when `review_fail_fast` in `.loop/config.toml` is true. Without it, take the steps
+above as they stand.
+
+1. Leave step 3 until last. Do the other steps first, with probes that take seconds and
+   need no heavy command. For example, if a sorting change may drop equal keys, try both
+   input orders and keep the smallest input that fails.
+2. If they give you a reason to reject that you have reproduced or can point to in the
+   diff, finish the other quick steps, so that one rejection carries all they can find.
+   Then reject without step 3, and list the checks you did not run.
+3. Otherwise do step 3 in full. Either approval needs every check in it.
+
 ## Verdict
 
 Give exactly one:
@@ -36,9 +49,10 @@ Give exactly one:
   this only for things that can safely land later.
 - **reject**: list the reasons. Each reason names the file or criterion, what is wrong,
   and what would make it right, so a fresh implementer can act on it with no other
-  context.
+  context. For a defect, add the reproducer: the smallest command or input that shows
+  it, and what it gives.
 
 ## Report
 
-The verdict, then the reasons or follow-ups, then the check commands you ran and their
-results.
+The verdict and the commit you reviewed (`git rev-parse --short HEAD`), then the reasons
+or follow-ups, then the check commands you ran and their results, and any you left unrun.

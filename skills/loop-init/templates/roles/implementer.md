@@ -17,13 +17,15 @@ where it is and leave its frontmatter alone; the orchestrator moves it.
      state, any answer from the human, and merged work are in front of you. Resolve
      conflicts with the work that has landed since. For the ticket file itself, and
      for any ticket file `main` already has, `main`'s copy wins: keep its folder and
-     frontmatter, and re-apply only your log entries.
+     frontmatter, its question and answer, and its log entries, and re-apply only the
+     log entries that the branch added.
 
    Work only in that worktree.
 2. **Read.** The ticket, every doc it points to, and `docs/README.md` to find the docs
    for the area you touch. If the ticket has an `## Answer`, it settles the question
-   above it. If your brief carries reasons to address, copy them into the log: they are
-   your task list, and every one must be dealt with.
+   above it. If your brief has reasons to address, they are your task list, and every one
+   must be dealt with. For a ticket they are in its log, in the newest `Rejected at`
+   entry: refer to that entry when you log each fix.
 3. **Check the docs cover the ticket.** Could you build this without guessing? For each
    gap, run the decision procedure in `docs/decisions/README.md`:
    - The docs support an answer: decide, write the decision record as agent-made, go on.
