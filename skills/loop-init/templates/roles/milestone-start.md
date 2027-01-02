@@ -36,3 +36,6 @@ gap is either decided with a record or parked with a ticket, and `Planned` is se
 ## Report
 
 At most five lines: the milestone, tickets written, decisions made, questions parked.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

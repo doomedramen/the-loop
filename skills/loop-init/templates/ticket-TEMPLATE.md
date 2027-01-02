@@ -10,6 +10,7 @@ owner: unassigned
 branch:
 rejections: 0
 # optional: blocked-by: <ticket-file.md>, <ticket-file.md>
+# optional, only on the human's word: max-rejections: <number>
 ---
 
 ## Problem

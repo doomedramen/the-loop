@@ -85,3 +85,6 @@ steps 2 to 4:
 At most five lines: notes triaged, the track or topic, the question and the path of the
 finding, tickets filed, ideas proposed, tickets merged or closed, whether a sign-off was recorded, anything
 parked for the human.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

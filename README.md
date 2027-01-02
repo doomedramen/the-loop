@@ -71,7 +71,7 @@ so a session can end at any point and the next one picks up where it stopped.
   an implementer, a read-only reviewer, a merger, and a researcher. You choose the
   model and effort for each role.
 - **Review** has three outcomes: approve, approve with changes, reject. After three
-  rejections a ticket is parked for you.
+  rejections a ticket is parked for you, and you can allow that ticket more.
 - **Questions never stop the loop.** An agent first tries to decide from the docs and
   records the decision as its own, for you to check later. If only you can answer, the
   ticket goes to `needs-input/` and other work continues.
@@ -87,10 +87,10 @@ so a session can end at any point and the next one picks up where it stopped.
   commands, such as running the project, go through a job queue
   ([qrun](https://github.com/doomedramen/qrun)) so two agents never fight over the
   machine.
-- **Problems with the tools reach their makers.** When an agent finds a bug in the loop
-  or in the queue, or has an idea for one of them, it writes a GitHub issue without
-  anything private from your project. You see the text first, and it is posted only if
-  you say yes.
+- **Problems with the tools reach their makers.** When an agent finds the loop or the
+  queue buggy, unclear or frustrating, or has an idea for one of them, it writes a GitHub
+  issue without anything private from your project. You see the text first,
+  and it is posted only if you say yes.
 - **A milestone ends with a review pack**: the project running for you to try, with
   screenshots, video or sound as fits, the decisions agents made, and the questions
   still open. The next milestone starts after you sign off.

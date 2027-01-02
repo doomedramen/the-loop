@@ -61,3 +61,6 @@ At most five lines: the branch, *merged* / *conflict* / *push refused*, the comm
 on `main`, the check commands and results, tickets filed. For a *conflict*, give the
 branch's commit in place of the one on `main`, and as many lines as the reasons need:
 the files and tickets involved, or the failing command and the output that shows why.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

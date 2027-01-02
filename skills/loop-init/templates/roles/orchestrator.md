@@ -16,7 +16,7 @@ who changes them. Each is one small commit made from the main checkout:
 | **To review** | `in-progress/` to `review/` | `status` |
 | **Reject** | `review/` to `in-progress/` | `status`, `rejections` plus 1; the `Rejected` log entry (below) |
 | **Park** | to `needs-input/` | `status`; archive an earlier question (below), then write the new one under `## Question`, above `## Log` |
-| **Reopen** | `needs-input/` to `open/` | `status`, `owner: unassigned`, `rejections: 0` |
+| **Reopen** | `needs-input/` to `open/` | `status`, `owner: unassigned`, `rejections: 0`; `max-rejections` as the answer says (below) |
 | **Issue** | new in `needs-input/`, later to `done/<YYYY-MM>/` | `status`; see "Issues for the tools" |
 | **Human edits** | none | commit what the human changed under `tickets/`, `docs/`, `.agent-notes/` or `ROADMAP.md` |
 
@@ -38,6 +38,31 @@ human has seen the new question. For example:
 3. A new session finds the empty `## Answer` and leaves the ticket parked until the human
    answers about overwriting.
 
+**A ticket can have its own rejection limit.** The limit is the ticket's
+`max-rejections` if it has one, and otherwise `max_rejections` in `.loop/config.toml`.
+When a ticket is parked at its limit, its question gives the reasons for each rejection
+since it was last reopened, says whether the faults are new each time or the same one
+coming back, and offers three choices:
+
+1. *Reopen once*: the project's limit applies again.
+2. *Allow more*: this ticket is parked again only after the number of further rejections
+   the human names. Propose a number.
+3. *Leave it parked*: the human leaves `## Answer` empty, or says so there.
+
+The **Reopen** commit records the choice, so that it survives a restart. For *allow
+more*, set `max-rejections` to the human's number, or to the one you proposed if they
+agreed without naming one. For *reopen once*, or an answer that only says to carry on,
+remove `max-rejections`. An answer to any other question leaves the field as it is. Only
+the human's words set or raise this limit. It changes nothing else: every review, every
+required check, and parking a ticket for a new decision stay as they are. For example:
+
+1. A CSV importer is rejected for quoted fields, then blank rows, then mixed line
+   endings, and is parked at the project's limit of 3. The human answers "allow 6 more".
+   **Reopen** sets `rejections: 0` and `max-rejections: 6`.
+2. The session ends after the next 3 rejections. A new session reads `rejections: 3` and
+   `max-rejections: 6` in the ticket, and carries on with it.
+3. Another ticket, without the field, is rejected a third time. It is parked.
+
 You also keep `.loop/state.toml`, which is not committed. It holds `turn` and, once there
 has been a tune-up, `last_tune_up`, the turn it started on.
 
@@ -52,8 +77,9 @@ the bookkeeping until it reports.
 2. If the config has no roles section for your harness, follow `.loop/roles/README.md`.
 3. **Sync with the human.** If the main checkout has uncommitted changes under
    `tickets/`, `docs/`, `.agent-notes/` or `ROADMAP.md`, commit them as "Human edits". Reopen every
-   ticket in `needs-input/` that has text under `## Answer`, except one with an
-   `## Issue`: that one follows "Issues for the tools". Do this again before each pick.
+   ticket in `needs-input/` that has text under `## Answer`, except one whose answer says
+   to leave it parked, and one with an `## Issue`: that one follows "Issues for the
+   tools". Do this again before each pick.
 4. **Recover in-flight work**, left by an earlier session:
    - each ticket in `in-progress/`: dispatch a fresh implementer to continue on its
      branch. If its `rejections` is above 0, its brief has the "Reasons to address" line;
@@ -106,9 +132,10 @@ and claim none until its branch is merged.
    - *approve*: dispatch a merger.
    - *approve with changes*: dispatch a merger and pass it the follow-ups.
    - *reject*: commit **Reject**, then dispatch a fresh implementer on the same branch.
-     If this rejection brings `rejections` to `max_rejections`, make **Reject** and
-     **Park** one commit instead, from `review/` straight to `needs-input/`, with the
-     reviewers' reasons as the question.
+     If this rejection brings `rejections` to the ticket's limit or above (see "A ticket
+     can have its own rejection limit"), make **Reject** and **Park** one commit instead,
+     from `review/` straight to `needs-input/`, with the reasons and the three choices as
+     the question.
 6. **On the merger's report:**
    - *merged*: the ticket is done.
    - *conflict*: handle it exactly as a *reject*, with the merger's report as the
@@ -147,8 +174,10 @@ config gives for it.
 
 ## Issues for the tools
 
-Agents write up bugs and ideas about the loop and the queue as tickets with an
-`## Issue` (L16, and `tickets/README.md`). You are the only one who posts them.
+Agents write up bugs, friction and ideas about the loop and the queue as tickets with an
+`## Issue` (L16, and `tickets/README.md`). Do the same for trouble of your own, such as a
+rule here that is unclear or a step that wastes turns. You are the only one who posts
+them.
 
 1. A report that names such a problem without a ticket: file the ticket yourself.
 2. Show the human the repository, the title and the full text in your next message, and

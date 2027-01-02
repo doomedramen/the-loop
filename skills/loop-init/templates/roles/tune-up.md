@@ -73,3 +73,6 @@ Commit. Your branch goes to the merger without a review, because it holds no cod
 
 At most five lines: the largest cost you found, with its number; whether the last
 tune-up helped; tickets filed; what waits on the human; the path of the report.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

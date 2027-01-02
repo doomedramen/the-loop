@@ -51,3 +51,6 @@ result or a ticket in the pack, and the project is stopped.
 
 At most five lines: the path of the pack, what was captured, what could not be captured
 and why.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

@@ -87,8 +87,10 @@ from the rules below, and it wins (L15).
   `local.md` does not mention follows this file exactly.
 - **L16. Tell the makers of the tools.** Two tools here have makers who are not this
   project: the loop itself (these rules, the briefs, the skills) and the queue named in
-  `[heavy]`. When you find a bug in one of them, or have an idea that would make it
-  better, write it up as `tickets/README.md`, "Issues for the tools", says, then carry
+  `[heavy]`. Their makers want to hear whenever one of them gets in your way: a bug, a
+  rule that is unclear or contradicts another, a step that is frustrating or wasteful,
+  something you had to work around, or an idea that would make it better. Small trouble
+  counts. Write it up as `tickets/README.md`, "Issues for the tools", says, then carry
   on. Only the orchestrator posts it, and only after the human has said yes to the exact
   text. Bugs and ideas about this project follow L4 and `docs/knowledge.md` as always.
 - **L17. Every check has a place.** `docs/checks.md` says when each check runs: while

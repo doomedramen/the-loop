@@ -55,3 +55,6 @@ docs match the code, and all of it is committed on your branch.
 
 At most five lines: ticket, *finished* or *needs the human* (with the question), branch,
 the check commands and their results, and the filenames of any tickets you raised.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

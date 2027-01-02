@@ -56,3 +56,6 @@ Give exactly one:
 
 The verdict and the commit you reviewed (`git rev-parse --short HEAD`), then the reasons
 or follow-ups, then the check commands you ran and their results, and any you left unrun.
+
+If the loop or its queue got in your way, add one line that says how, or names the ticket
+you filed for it (L16).

@@ -155,9 +155,9 @@ that file straight after `.loop/LOOP.md`, and it wins where they disagree (rule 
   `needs-input`, `done`): which existing state stands for it. A loop state with no
   counterpart gets a new folder or value, named in the project's own style.
 - **Ticket fields.** For each loop field (`milestone`, `priority`, `area`, `raised-by`,
-  `owner`, `branch`, `rejections`, `blocked-by`): the existing field that carries it
-  and how its values translate. A field with no counterpart is added to a ticket when
-  the loop first touches it.
+  `owner`, `branch`, `rejections`, `max-rejections`, `blocked-by`): the existing field
+  that carries it and how its values translate. A field with no counterpart is added to a
+  ticket when the loop first touches it.
 - **Docs.** The map in `local.md` points each of the loop's doc names at the project's
   file. The loop adds only what is missing, such as `docs/knowledge.md` and the
   decision procedure.

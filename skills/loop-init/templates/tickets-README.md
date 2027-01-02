@@ -45,8 +45,12 @@ Copy [`TEMPLATE.md`](TEMPLATE.md).
 - `owner`: `unassigned`, or who holds it while it is in progress.
 - `branch`: the git branch of the work, set when the ticket is claimed.
 - `rejections`: how many times a review or a merge has sent it back. Starts at `0`. At
-  `max_rejections` in `.loop/config.toml` the ticket is parked for the human, and it
-  returns to `0` when the human answers.
+  the ticket's limit it is parked for the human, and it returns to `0` when the human
+  answers. The limit is `max_rejections` in `.loop/config.toml`, unless the ticket has
+  its own `max-rejections`.
+- `max-rejections`: optional. This ticket's own limit, a whole number from 1 up, set when
+  the human allows more rejections on it. The human can change the number, or delete the
+  line to go back to the project's limit, at any time; it counts from the next rejection.
 - `blocked-by`: optional. Filenames of tickets that must be done first, comma-separated.
 
 ## Body
@@ -58,8 +62,9 @@ Copy [`TEMPLATE.md`](TEMPLATE.md).
 - **Question**: only in `needs-input/`. The question, the options considered, and the
   option the agent would choose.
 - **Answer**: written by the human, under `## Answer`. The loop moves an answered
-  ticket back to `open/` by itself, except one with an `## Issue` (below). If the ticket
-  is parked again, the old question and answer move to the log.
+  ticket back to `open/` by itself, except one with an `## Issue` (below) or an answer
+  that says to leave it parked. If the ticket is parked again, the old question and
+  answer move to the log.
 - **Issue**: only in a ticket about one of the loop's tools. See "Issues for the tools".
 - **Log**: dated entries. A `Rejected at <commit>` entry holds the reasons a review or a
   merge sent the ticket back. The closing entry names what changed and the evidence
@@ -88,8 +93,8 @@ exists, add to its log and do not file a second one.
 
 ## Issues for the tools
 
-A bug or an idea about one of the loop's own tools (L16) is reported to its makers as a
-GitHub issue:
+A bug, friction or an idea about one of the loop's own tools (L16) is reported to its
+makers as a GitHub issue:
 
 | Tool | Repository |
 |---|---|
@@ -108,6 +113,8 @@ tool.
    - The first line is `Repository:` with the address, the second `Title:`.
    - **A bug**: the tool's version, the system, the steps to see it, what happened and
      what you expected. Say so if you saw it only once.
+   - **Friction**: begin the title with `Friction:`. Say what you were trying to do, which
+     rule or step got in the way, what it cost, and how you got past it.
    - **An idea**: begin the title with `Idea:`. Say what was hard, what would help, and
      what it would cost.
 3. Under `## Question`, ask whether it may be posted, and say in one line why it is

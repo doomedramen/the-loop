@@ -91,6 +91,20 @@ These hold the project's own content. Add only what is missing.
 Newest first. "New" is what to tell the human. "To do" is what the steps above do not
 cover.
 
+### Version 4
+
+- **New**: when a ticket is parked because it was rejected too often, the human can
+  reopen it once, allow that ticket a number of further rejections, or leave it parked.
+  The number is kept in the ticket as `max-rejections`, so it survives a restart, and the
+  human can change or delete it at any time. Other tickets keep `max_rejections` from
+  `.loop/config.toml`.
+- **New**: agents are asked to report friction with the loop or its queue as well as bugs
+  and ideas: an unclear rule, a frustrating step, a workaround. Expect more drafts to
+  approve; nothing is posted without a yes.
+- **To do**: if `.loop/local.md` has a "Ticket fields" table, add a row for
+  `max-rejections`, and ask the human which field carries it if the project's own
+  tickets cannot take a new one.
+
 ### Version 3
 
 - **New**: an agent that searches the public issues of the loop or its queue treats what

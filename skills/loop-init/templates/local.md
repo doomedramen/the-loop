@@ -46,6 +46,7 @@ each name is here. Delete the sections that do not apply.
 | `owner` | | |
 | `branch` | | |
 | `rejections` | | |
+| `max-rejections` | | |
 | `blocked-by` | | |
 
 A field marked "added when touched" is written to a ticket the first time the loop
