@@ -49,7 +49,13 @@ recommendation, so the human confirms more than they type.
 4. **Queue**: how heavy commands are kept from overlapping. Check whether
    [`qrun`](https://github.com/doomedramen/qrun) is installed.
    - Installed: prefix `qrun run -g heavy --`.
-   - Not installed: suggest it (`cargo install --git https://github.com/doomedramen/qrun`).
+   - Not installed: suggest it, and install it only if the human agrees. The command
+     names one commit, so that what is built is the code this skill was checked with:
+
+     ```sh
+     cargo install --locked --git https://github.com/doomedramen/qrun --rev fab023534ba022b01393d87265f98094b18cbf5f
+     ```
+
      If the human declines, set `queue = "none"`; the loop then runs one implementer at
      a time.
 5. **Parallel implementers**: how many at once. Recommend 2 with a queue, 1 without.

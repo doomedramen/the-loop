@@ -155,7 +155,8 @@ Agents write up bugs and ideas about the loop and the queue as tickets with an
    ask whether to post it. Work goes on meanwhile. Ask once; after that the ticket waits
    in `needs-input/` like any other question.
 3. **On a yes**: read the text once more for anything private. If you change it, show
-   it and ask again. Search the repository's issues once more. If it is new, post
+   it and ask again. Search the repository's issues once more, with the same care as in
+   step 1 of `tickets/README.md`, "Issues for the tools". If it is new, post
    exactly the text the human approved, with whatever access to GitHub this harness has.
    Without access, give the human the text and the address of the "new issue" page.
 4. When it is posted, or was already there, log the link and move the ticket to
